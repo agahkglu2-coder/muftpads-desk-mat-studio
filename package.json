@@ -1,0 +1,30 @@
+{
+  "name": "muftpads-desk-mat-studio",
+  "version": "0.2.0",
+  "description": "Integrated Etsy desk mat research, design, mockup, SEO and draft publishing studio.",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "vite",
+    "dev:electron": "wait-on tcp:127.0.0.1:5173 && electron .",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "npm run test:app && npm run test:seo",
+    "test:app": "vitest run",
+    "test:seo": "node --test --experimental-test-isolation=none tests/otolist-image-policy.test.mjs tests/otolist-performance.test.mjs tests/otolist-validator.test.mjs",
+    "check:python": "python -m py_compile python/worker.py python/photoshop_bridge.py"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sql.js": "^1.14.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "electron": "^41.0.3",
+    "vite": "^8.0.1",
+    "vitest": "^4.1.0",
+    "wait-on": "^9.0.4"
+  }
+}
